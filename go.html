@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Open in HoYoLAB</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+       background:#15131f;color:#eee;font-family:system-ui,sans-serif;text-align:center;padding:20px;box-sizing:border-box}
+  a.btn{display:block;width:100%;max-width:320px;padding:18px;border-radius:12px;font-size:18px;font-weight:700;text-decoration:none}
+  #app{background:#7b5cff;color:#fff}
+  #web{background:#2a2738;color:#ccc;font-size:15px;font-weight:500}
+  code{font-size:20px;letter-spacing:1px;color:#c9b8ff}
+</style>
+</head>
+<body>
+<div id="code"></div>
+<a class="btn" id="app" href="#">Open in HoYoLAB</a>
+<a class="btn" id="web" href="#">Open in browser instead</a>
+<script>
+(function () {
+  var u = new URLSearchParams(location.search).get("u") || "";
+  var ok = false;
+  try {
+    var p = new URL(u);
+    ok = p.protocol === "https:" && /(^|\.)(hoyoverse|hoyolab)\.com$/.test(p.hostname);
+  } catch (e) {}
+  var web = document.getElementById("web"), app = document.getElementById("app");
+  if (!ok) { document.body.textContent = "Bad link."; return; }
+  var m = u.match(/[?&]code=([^&]+)/);
+  if (m) {
+    var c = document.createElement("code");
+    c.textContent = decodeURIComponent(m[1]);
+    document.getElementById("code").appendChild(c);
+  }
+  var enc = encodeURIComponent(u);
+  var isAndroid = /Android/i.test(navigator.userAgent);
+  var target = isAndroid
+    ? "intent://webview?link=" + enc + "#Intent;scheme=hoyolab;end"
+    : "hoyolab://webview?link=" + enc;
+  app.href = target;
+  web.href = u;
+})();
+</script>
+</body>
+</html>
