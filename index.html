@@ -37,11 +37,10 @@
   var enc = encodeURIComponent(u);
   var isAndroid = /Android/i.test(navigator.userAgent);
   var target = isAndroid
-    ? "intent://webview?link=" + enc + "#Intent;scheme=hoyolab;package=com.mihoyo.hoyolab;S.browser_fallback_url=" + enc + ";end"
+    ? "intent://webview?link=" + enc + "#Intent;scheme=hoyolab;end"
     : "hoyolab://webview?link=" + enc;
   app.href = target;
   web.href = u;
-  if (isAndroid) location.href = target;
 })();
 </script>
 </body>
